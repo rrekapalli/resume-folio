@@ -13,12 +13,12 @@ CareerFolio is a sibling of [Ideate](https://github.com/rrekapalli/Ideate): same
 | Layer | Direction |
 | --- | --- |
 | Client | Angular 22 PWA |
-| Design system | Ideate / MoneyTree workstation chrome (`@ideate/ui`) |
+| Design system | Ideate / MoneyTree workstation chrome (`@careerfolio/ui`) |
 | Backend | Java 25 / Spring Boot 4 |
 | Persistence | PostgreSQL 18 on `pg18`, database `careerfolio` |
 | Sign-in | Google or personal Microsoft |
 
-Application code is not scaffolded yet. Revise the docs until the object model and the first profile shell feel stable, then build Milestone 0 in [`Docs/roadmap.md`](./Docs/roadmap.md).
+Local API: `scripts/start-backend.ps1`. Local UI: `scripts/start-frontend.ps1`. Lab deploy: `./deploy.sh --build --recreate --accept-defaults`.
 
 ## Proposed lab URLs
 

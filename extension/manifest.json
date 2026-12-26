@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "CareerFolio",
+  "version": "0.1.0",
+  "description": "Pair with CareerFolio, review field mappings, and fill approved values. Never submits.",
+  "permissions": ["storage", "sidePanel", "activeTab", "scripting"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "CareerFolio" },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

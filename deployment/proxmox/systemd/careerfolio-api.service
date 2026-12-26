@@ -1,0 +1,20 @@
+[Unit]
+Description=CareerFolio API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=raja
+Group=raja
+WorkingDirectory=/opt/careerfolio-api
+EnvironmentFile=/opt/careerfolio-api/.env
+ExecStart=/opt/careerfolio-api/start.sh
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

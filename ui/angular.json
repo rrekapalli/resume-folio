@@ -1,0 +1,81 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "libs",
+  "projects": {
+    "careerfolio": {
+      "projectType": "application",
+      "root": "apps/careerfolio",
+      "sourceRoot": "apps/careerfolio/src",
+      "prefix": "careerfolio",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/careerfolio",
+            "index": "apps/careerfolio/src/index.html",
+            "browser": "apps/careerfolio/src/main.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "apps/careerfolio/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "apps/careerfolio/src/favicon.svg",
+              "apps/careerfolio/src/manifest.webmanifest",
+              "apps/careerfolio/src/assets"
+            ],
+            "styles": ["apps/careerfolio/src/styles.scss"]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "2mb", "maximumError": "5mb" }
+              ],
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "apps/careerfolio/src/environments/environment.ts",
+                  "with": "apps/careerfolio/src/environments/environment.prod.ts"
+                }
+              ],
+              "serviceWorker": "apps/careerfolio/ngsw-config.json"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": { "buildTarget": "careerfolio:build:production" },
+            "development": { "buildTarget": "careerfolio:build:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "careerfolio-ui": {
+      "projectType": "library",
+      "root": "libs/careerfolio-ui",
+      "sourceRoot": "libs/careerfolio-ui/src",
+      "prefix": "mt",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": { "project": "libs/careerfolio-ui/ng-package.json" },
+          "configurations": {
+            "production": { "tsConfig": "libs/careerfolio-ui/tsconfig.lib.prod.json" },
+            "development": { "tsConfig": "libs/careerfolio-ui/tsconfig.lib.json" }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

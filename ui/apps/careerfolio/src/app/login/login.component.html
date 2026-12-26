@@ -1,0 +1,73 @@
+<div class="auth-page">
+  <section class="brand-panel">
+    <img src="assets/icons/icon-192.png" width="64" height="64" alt="" class="brand-mark" />
+    <div class="brand-copy">
+      <h1 class="brand-title">CareerFolio</h1>
+      <p class="brand-line">One career profile. Resumes with history you can branch.</p>
+    </div>
+    <p class="brand-copy-foot">CareerFolio © {{ year }}</p>
+  </section>
+
+  <section class="auth-stage">
+    <div class="auth-card">
+      <div class="card-mark">
+        <img src="assets/icons/icon-192.png" width="56" height="56" alt="" class="brand-mark" />
+        <h1 class="card-title">CareerFolio</h1>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="Account">
+        <a routerLink="/login" role="tab" class="mode-chip" [class.mode-chip--on]="!signUp()" [attr.aria-selected]="!signUp()">
+          Sign in
+        </a>
+        <a routerLink="/signup" role="tab" class="mode-chip" [class.mode-chip--on]="signUp()" [attr.aria-selected]="signUp()">
+          Sign up
+        </a>
+      </div>
+
+      <h2 class="welcome">{{ signUp() ? 'Create your workspace' : 'Welcome back' }}</h2>
+      <p class="subtitle">
+        @if (signUp()) {
+          Sign up with Google or Microsoft. Your account is created on this first visit. There is no CareerFolio password.
+        } @else {
+          Sign in with Google or Microsoft to open your workspace.
+        }
+      </p>
+
+      @if (errorMessage()) {
+        <div class="error-message" role="alert">{{ errorMessage() }}</div>
+      }
+
+      <button type="button" class="google-button" (click)="continueWithGoogle()" [disabled]="isLoading()">
+        <img src="assets/images/google-logo.svg" width="18" height="18" alt="" class="google-mark" />
+        <span>{{ signUp() ? 'Sign up with Google' : 'Continue with Google' }}</span>
+      </button>
+
+      <button type="button" class="microsoft-button" (click)="continueWithMicrosoft()" [disabled]="isLoading()">
+        <img src="assets/images/microsoft-logo.svg" width="18" height="18" alt="" class="ms-mark" />
+        <span>{{ signUp() ? 'Sign up with Microsoft' : 'Continue with Microsoft' }}</span>
+      </button>
+
+      <p class="switch-prompt">
+        @if (signUp()) {
+          Already have an account?
+          <a routerLink="/login">Sign in</a>
+        } @else {
+          Don't have an account?
+          <a routerLink="/signup">Sign up</a>
+        }
+      </p>
+
+      <p class="legal">
+        By continuing, you agree to the Terms of Service and the Privacy Policy.
+        Google accounts and personal Microsoft accounts (Outlook, Hotmail, Live).
+      </p>
+    </div>
+  </section>
+
+  @if (isLoading()) {
+    <div class="auth-busy" aria-live="polite" aria-busy="true">
+      <span class="spinner" aria-hidden="true"></span>
+      <span class="sr-only">Redirecting to sign-in</span>
+    </div>
+  }
+</div>

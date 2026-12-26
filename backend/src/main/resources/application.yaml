@@ -1,0 +1,69 @@
+server:
+  port: 8080
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: careerfolio
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 64MB
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:pg18.tailce422e.ts.net}:${DB_PORT:6432}/${DB_NAME:careerfolio}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:mysecretpassword}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+      data-source-properties:
+        prepareThreshold: 0
+  jackson:
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    path: /v1/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+careerfolio:
+  storage:
+    root: ${CAREERFOLIO_STORAGE_ROOT:./data/files}
+    max-file-bytes: ${CAREERFOLIO_STORAGE_MAX_BYTES:15728640}
+  auth:
+    enabled: ${CAREERFOLIO_AUTH_ENABLED:false}
+    dev-account-id: ${CAREERFOLIO_DEV_ACCOUNT_ID:acct_local_dev}
+    dev-email: ${CAREERFOLIO_DEV_EMAIL:dev@localhost}
+    dev-name: ${CAREERFOLIO_DEV_NAME:Local Candidate}
+    jwt-signing-key: ${CAREERFOLIO_JWT_SIGNING_KEY:}
+    access-token-ttl-seconds: ${CAREERFOLIO_AUTH_ACCESS_TTL_SECONDS:172800}
+    refresh-token-ttl-seconds: ${CAREERFOLIO_AUTH_REFRESH_TTL_SECONDS:2592000}
+    frontend-origins: ${CAREERFOLIO_AUTH_FRONTEND_ORIGINS:https://careerfolio.tailce422e.ts.net}
+    default-frontend-origin: ${CAREERFOLIO_AUTH_DEFAULT_FRONTEND_ORIGIN:https://careerfolio.tailce422e.ts.net}
+    bootstrap-email: ${CAREERFOLIO_AUTH_BOOTSTRAP_EMAIL:}
+    bootstrap-account-id: ${CAREERFOLIO_AUTH_BOOTSTRAP_ACCOUNT_ID:acct_local_dev}
+  migrations-path: ${CAREERFOLIO_MIGRATIONS_PATH:../database-migrations}
+  ollama:
+    base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+    model: ${OLLAMA_MODEL:llama3.1:8b}
+  openai:
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+    api-key: ${OPENAI_API_KEY:}
+    model: ${OPENAI_MODEL:gpt-4o-mini}
+  cors:
+    origins: ${CAREERFOLIO_CORS_ORIGINS:http://localhost:4200,https://careerfolio.tailce422e.ts.net}

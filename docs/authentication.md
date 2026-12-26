@@ -37,7 +37,7 @@ Authorize requests set `domain_hint=consumers` and do not set `prompt=login`.
 
 ## Google OAuth client
 
-Create a **new** Google Cloud **Web application** client in a CareerFolio project. Do not reuse other products’ client ids.
+Create a **new** Google Cloud **Web application** client in the `rrch-careerfolio` project. Do not reuse other products’ client ids. The lab web client is named CareerFolio lab. The Auth Platform app stays External and Testing, so only listed test users can finish Google sign-in. The signed-in lab Google account is a test user. Microsoft personal-account sign-in is also configured.
 
 | Setting | Value |
 | --- | --- |

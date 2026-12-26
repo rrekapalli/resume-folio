@@ -79,7 +79,7 @@ Left drawer lists opportunities. Center is intake (paste first), extracted field
 
 ### Resumes
 
-Left drawer lists versions, grouped by job or “general.” Center is studio: type, template, sections, record picker, editor, preview. Right drawer is claim sources and validation warnings. Compare versions opens a second center tab.
+Left drawer: repos, then branches, then commit history. Center: working tree editor for HEAD, or a read-only historical commit. History explorer and compare are center tabs. Actions: Commit, New branch from this commit, Compare, Restore as new commit, Merge branch. Right drawer is claim sources and validation warnings.
 
 ### Applications
 

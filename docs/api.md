@@ -93,15 +93,23 @@ POST   /v1/jobs/{jobId}/resumes
 GET    /v1/resumes
 GET    /v1/resumes/{id}
 PUT    /v1/resumes/{id}
+GET    /v1/resumes/{id}/history
+POST   /v1/resumes/{id}/commits
+GET    /v1/resumes/{id}/commits/{commitId}
+POST   /v1/resumes/{id}/branches
+POST   /v1/resumes/{id}/compare
+POST   /v1/resumes/{id}/restore
+POST   /v1/resumes/{id}/merge
 POST   /v1/resumes/{id}/validate
 POST   /v1/resumes/{id}/render
-GET    /v1/resumes/{id}/download
-POST   /v1/resumes/{id}/duplicate
+GET    /v1/resumes/{id}/download?commitId=&format=
 
 POST   /v1/jobs/{jobId}/letters
 GET    /v1/letters/{id}
 PUT    /v1/letters/{id}
 ```
+
+`PUT /v1/resumes/{id}` saves the working tree. It does not create a version. Render and download require `commitId`.
 
 ## Applications
 

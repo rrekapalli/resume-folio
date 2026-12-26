@@ -1,0 +1,270 @@
+:host {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+}
+
+.auth-page {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 100%;
+  min-width: 0;
+  background: #f4f7f5;
+  color: #142033;
+  font-family: var(--font-family, inherit);
+}
+
+.brand-panel {
+  display: none;
+}
+
+.auth-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 1.5rem 1.25rem 2rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 1.75rem 1.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(27, 77, 50, 0.12);
+}
+
+.card-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.brand-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #1b4d32;
+}
+
+.mode-switch {
+  display: flex;
+  height: 40px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(27, 77, 50, 0.1);
+}
+
+.mode-chip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #5c6b7a;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mode-chip--on {
+  background: #fff;
+  color: #1b4d32;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+.welcome {
+  margin: 1.375rem 0 0.5rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #142033;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #5c6b7a;
+}
+
+.error-message {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.875rem;
+}
+
+.google-button,
+.microsoft-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #1b4d32;
+  color: #f4faf6;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+}
+
+.google-button {
+  margin-bottom: 0.65rem;
+  background: #fff;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+
+  &:hover:not(:disabled) {
+    background: #f8fafc;
+  }
+}
+
+.microsoft-button:hover:not(:disabled) {
+  background: #163f29;
+}
+
+.google-mark,
+.ms-mark {
+  width: 18px;
+  height: 18px;
+}
+
+.switch-prompt {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: #5c6b7a;
+
+  a {
+    margin-left: 0.25rem;
+    color: #1b4d32;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+.legal {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  color: #5c6b7a;
+}
+
+.auth-busy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(27, 42, 36, 0.4);
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: auth-spin 0.7s linear infinite;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 880px) {
+  .brand-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: 3rem 3rem 2.5rem;
+    background: #1b4d32;
+    color: #f4faf6;
+  }
+
+  .brand-panel .brand-mark {
+    width: 64px;
+    height: 64px;
+  }
+
+  .brand-copy {
+    margin-top: auto;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .brand-line {
+    margin: 0.75rem 0 0;
+    max-width: 28ch;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: rgba(244, 250, 246, 0.92);
+  }
+
+  .brand-copy-foot {
+    margin: auto 0 0;
+    font-size: 0.75rem;
+    color: rgba(244, 250, 246, 0.72);
+  }
+
+  .auth-stage {
+    padding: 2.5rem 2rem;
+  }
+
+  .card-mark {
+    display: none;
+  }
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

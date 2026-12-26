@@ -49,8 +49,11 @@ Database name: `careerfolio`. No Apache AGE. pgvector is optional and added only
 | `job_match_detail` | Requirement-level evidence |
 | `gap_question` | Clarifying questions and answers |
 | `resume_template` | Template metadata and version |
-| `resume_version` | Generated or composed resume versions |
-| `resume_section` | Structured resume content if not only JSON on the version |
+| `resume_repo` | Named resume lineage, optional job |
+| `resume_branch` | Named line of commits |
+| `resume_commit` | Immutable resume snapshot |
+| `resume_draft` | Working tree; not a version |
+| `resume_version` | View over `resume_commit` for older notes |
 | `cover_letter_version` | Letters |
 | `application` | Tracking |
 | `application_answer` | Questions and answers |

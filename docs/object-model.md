@@ -1,6 +1,6 @@
 # Object model
 
-The master profile is the underlying data structure. Jobs, matches, resume versions, and applications are views and pursuits around that profile.
+The master profile is the underlying data structure. Jobs, matches, resume commits, and applications are views and pursuits around that profile.
 
 Nothing that can be a typed record is stored only as a paragraph in a resume file.
 
@@ -14,7 +14,7 @@ Each object has a stable id that never changes when the title or wording changes
 | Display label | Employer name, job title, skill name | Human |
 | Account | `account_id` | Tenant scope. Every candidate-owned row carries it. |
 | Provenance | `CANDIDATE_ENTERED` … | How the record was born or last confirmed |
-| Version | resume `v3` | Presentation snapshot |
+| Commit | resume commit id | Immutable presentation snapshot |
 
 External ids are non-guessable. Authorization is checked on every read and write.
 
@@ -51,7 +51,7 @@ A skill on a candidate is a claim. The claim points at evidence and at the emplo
 | Evidence record | Source type, description, status, optional document or URL |
 | Evidence link | Evidence ↔ profile record |
 
-Generated content stores source record ids. It does not duplicate the profile fact as a second master copy. A resume version stores a snapshot of the wording that was approved.
+Generated content stores source record ids. It does not duplicate the profile fact as a second master copy. A resume commit stores a snapshot of the wording that was approved.
 
 ## Jobs and match
 
@@ -78,7 +78,7 @@ Generated content stores source record ids. It does not duplicate the profile fa
 
 | Object | Holds |
 | --- | --- |
-| Application | Job, status, dates, resume version, letter version |
+| Application | Job, status, dates, resume commit, letter version |
 | Application activity | Status changes and notes |
 | Interview stage | When the candidate records one |
 

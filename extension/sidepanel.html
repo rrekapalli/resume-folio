@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CareerFolio</title>
+  <style>
+    body { font: 13px/1.4 system-ui, sans-serif; margin: 12px; }
+    label, input, button, textarea { display: block; width: 100%; margin: 6px 0; box-sizing: border-box; }
+    .muted { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>CareerFolio</h1>
+  <p class="muted">Approved fill only. This extension never submits a form.</p>
+  <label>API base <input id="apiBase" value="https://careerfolio.tailce422e.ts.net" /></label>
+  <label>Pairing code <input id="code" /></label>
+  <button id="pair">Pair</button>
+  <label>Resume commit id <input id="commitId" /></label>
+  <button id="scan">Scan and map</button>
+  <div id="fields"></div>
+  <button id="fill">Fill approved fields</button>
+  <pre id="status"></pre>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
